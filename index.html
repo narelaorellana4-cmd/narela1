@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turnos Salud | Gestión de Turnos</title>
+    <meta name="description" content="Gestione sus turnos de salud de forma fácil y rápida con nuestra plataforma moderna.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <span class="icon">🌿</span>
+                <h1>Turnos<span>Salud</span></h1>
+            </div>
+            <nav>
+                <button id="admin-btn" class="btn-secondary">Administrar</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h2>Reserva tu turno de salud</h2>
+            <p>Selecciona una fecha y hora disponible para tu consulta.</p>
+        </section>
+
+        <div class="booking-grid">
+            <!-- Calendar Section -->
+            <section class="calendar-card glass">
+                <div class="calendar-header">
+                    <button id="prev-month" class="btn-icon">&lt;</button>
+                    <h3 id="current-month">Mayo 2026</h3>
+                    <button id="next-month" class="btn-icon">&gt;</button>
+                </div>
+                <div class="calendar-days">
+                    <span>Dom</span><span>Lun</span><span>Mar</span><span>Mie</span><span>Jue</span><span>Vie</span><span>Sab</span>
+                </div>
+                <div id="calendar-body" class="calendar-grid">
+                    <!-- Days will be injected by JS -->
+                </div>
+            </section>
+
+            <!-- Slots Section -->
+            <section class="slots-card glass">
+                <div class="slots-header">
+                    <h3>Horarios para el <span id="selected-date-display">...</span></h3>
+                </div>
+                <div id="slots-container" class="slots-grid">
+                    <p class="empty-state">Selecciona una fecha en el calendario para ver horarios.</p>
+                </div>
+                <div class="legend">
+                    <div class="legend-item"><span class="dot available"></span> Disponible</div>
+                    <div class="legend-item"><span class="dot occupied"></span> Ocupado</div>
+                    <div class="legend-item"><span class="dot selected"></span> Seleccionado</div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="modal-overlay">
+        <div class="modal-content glass">
+            <button id="close-modal" class="close-btn">&times;</button>
+            <h3>Confirmar Turno</h3>
+            <p id="modal-summary">Reserva para el 15 de Mayo a las 10:00 AM</p>
+            
+            <form id="booking-form">
+                <div class="form-group">
+                    <label for="client-name">Nombre Completo</label>
+                    <input type="text" id="client-name" required placeholder="Ej: Juan Pérez">
+                </div>
+                <div class="form-group">
+                    <label for="client-phone">Teléfono de Contacto</label>
+                    <input type="tel" id="client-phone" required placeholder="Ej: +54 9 385...">
+                </div>
+                <button type="submit" id="confirm-booking-btn" class="btn-primary">Agendar Turno</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal-overlay">
+        <div class="modal-content glass success-content">
+            <div class="success-icon">✅</div>
+            <h3>¡Turno Agendado!</h3>
+            <p>Se ha enviado el comprobante por WhatsApp.</p>
+            <button id="finish-btn" class="btn-primary">Finalizar</button>
+        </div>
+    </div>
+
+    <script src="supabase.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
